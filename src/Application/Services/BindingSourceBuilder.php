@@ -52,7 +52,11 @@ final class BindingSourceBuilder
             throw InvalidBindingSourceException::forClass($class, 'the class has no #[BlockBinding] attribute.');
         }
 
-        if (preg_match(self::NAME_PATTERN, $attribute->name) !== 1) {
+        // Same string once the pattern below has let it through (lowercase, with a slash): the
+        // lowercase form is kept for the types WordPress expects of a source name.
+        $name = strtolower($attribute->name);
+
+        if (preg_match(self::NAME_PATTERN, $attribute->name) !== 1 || ! str_contains($name, '/')) {
             throw InvalidBindingSourceException::forClass($class, sprintf(
                 'the name "%s" must be "namespace/name", in lowercase letters, digits and dashes.',
                 $attribute->name
@@ -74,7 +78,7 @@ final class BindingSourceBuilder
         }
 
         return new BindingSource(
-            name: $attribute->name,
+            name: $name,
             label: $attribute->label ?? Naming::headline($reflection->getShortName()),
             class: $class,
             usesContext: $attribute->usesContext,
