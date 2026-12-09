@@ -13,7 +13,7 @@ namespace Pollora\BlockBinding\Domain\Models;
 final readonly class BindingSource
 {
     /**
-     * @param  string  $name  Source name, `namespace/name`
+     * @param  lowercase-string&non-falsy-string  $name  Source name, `namespace/name`, in lowercase as WordPress requires
      * @param  string  $label  Label shown in the editor
      * @param  class-string  $class  The class answering for the source
      * @param  list<string>  $usesContext  Block context the source reads
