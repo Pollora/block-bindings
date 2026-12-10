@@ -7,10 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.4] - 2026-12-10
+
 ### Changed
 
-- Development only, nothing to do on a project: the binding source name is typed `lowercase-string` and `non-falsy-string`, as `register_block_bindings_source()` expects it since `php-stubs/wordpress-stubs` 7.2.0. No behaviour change: the name was already validated as lowercase with a slash.
-- Development only, nothing to do on a project: require the Patchwork commit that fixes directory iteration (antecedent/patchwork#235) until it is released, so a mutation score is not computed from broken test runs.
+- Development only, nothing to do on a project: the binding source name is typed `lowercase-string` and `non-falsy-string`, as `register_block_bindings_source()` expects it since `php-stubs/wordpress-stubs` 7.2.0 (#48). No behaviour change: the name was already validated as lowercase with a slash.
+- Development only, nothing to do on a project: require Patchwork 2.2.6, which fixes directory iteration (antecedent/patchwork#235), so a mutation score is not computed from broken test runs.
 
 ## [0.2.3] - 2026-11-27
 
